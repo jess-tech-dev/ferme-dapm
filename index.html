@@ -13,18 +13,18 @@
   
   <style>
     :root {
-      --bg-main: #081018;         /* Fond principal très sombre */
-      --bg-alt: #0d1924;          /* Fond secondaire alterné */
-      --surface: #132333;         /* Fond des cartes et formulaires */
+      --bg-main: #081018;
+      --bg-alt: #0d1924;
+      --surface: #132333;
       --surface-hover: #182c40;
-      --primary: #10b981;         /* Vert émeraude lumineux */
-      --primary-dark: #059669;    /* Vert profond au survol */
+      --primary: #10b981;
+      --primary-dark: #059669;
       --primary-glow: rgba(16, 185, 129, 0.15);
-      --accent: #f59e0b;          /* Touche ambre / or */
-      --text-main: #f1f5f9;       /* Blanc cassé doux pour les titres */
-      --text-body: #cbd5e1;       /* Gris clair lisible pour les textes */
-      --text-muted: #94a3b8;      /* Gris atténué */
-      --border: #1e3348;          /* Bordures sombres subtiles */
+      --accent: #f59e0b;
+      --text-main: #f1f5f9;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e3348;
       --radius: 14px;
     }
 
@@ -36,6 +36,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -43,6 +44,7 @@
       color: var(--text-body);
       line-height: 1.65;
       background-color: var(--bg-main);
+      overflow-x: hidden;
     }
 
     h1, h2, h3, h4, .logo {
@@ -62,7 +64,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(8, 16, 24, 0.92);
+      background: rgba(8, 16, 24, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 0.85rem 0;
@@ -130,8 +132,10 @@
     .menu-toggle {
       display: none;
       background: none;
-      border: none;
-      font-size: 1.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.25rem 0.6rem;
+      font-size: 1.5rem;
       cursor: pointer;
       color: var(--text-main);
     }
@@ -177,7 +181,7 @@
 
     /* Hero Section */
     .hero {
-      padding: 5rem 0;
+      padding: 4.5rem 0;
       background: radial-gradient(circle at top right, #112a3d 0%, var(--bg-main) 65%);
       border-bottom: 1px solid var(--border);
     }
@@ -202,13 +206,13 @@
     }
 
     .hero h1 {
-      font-size: 2.75rem;
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
       font-weight: 800;
       margin-bottom: 1.25rem;
     }
 
     .subtitle {
-      font-size: 1.08rem;
+      font-size: clamp(0.98rem, 1.5vw, 1.08rem);
       color: var(--text-body);
       margin-bottom: 2rem;
     }
@@ -266,7 +270,7 @@
 
     /* Sections générales */
     .section {
-      padding: 5rem 0;
+      padding: 4.5rem 0;
       background-color: var(--bg-main);
     }
 
@@ -279,7 +283,7 @@
     .section-header {
       text-align: center;
       max-width: 760px;
-      margin: 0 auto 3.5rem;
+      margin: 0 auto 3.25rem;
     }
 
     .section-tag {
@@ -293,7 +297,7 @@
     }
 
     .section-header h2 {
-      font-size: 2.1rem;
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
       margin-bottom: 1rem;
     }
 
@@ -305,19 +309,19 @@
     .history-grid {
       display: grid;
       grid-template-columns: 1fr 1.1fr;
-      gap: 3rem;
+      gap: 2.5rem;
       align-items: start;
     }
 
     .history-story {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 2.25rem;
+      padding: 2rem;
       border-radius: var(--radius);
     }
 
     .history-story h3 {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       margin-bottom: 1rem;
       color: #34d399;
     }
@@ -326,13 +330,17 @@
       margin-bottom: 1rem;
     }
 
+    .history-story p:last-child {
+      margin-bottom: 0;
+    }
+
     .timeline {
       position: relative;
-      padding-left: 2rem;
+      padding-left: 1.75rem;
       border-left: 2px solid var(--primary);
       display: flex;
       flex-direction: column;
-      gap: 1.75rem;
+      gap: 1.5rem;
     }
 
     .timeline-item {
@@ -346,7 +354,7 @@
     .timeline-item::before {
       content: "";
       position: absolute;
-      left: -2.45rem;
+      left: -2.22rem;
       top: 1.65rem;
       width: 14px;
       height: 14px;
@@ -521,10 +529,10 @@
       cursor: pointer;
     }
 
-    /* Galerie 6 Vidéos (Formation, Stages & Recherche Scientifique sur Heterobranchus) */
+    /* Galerie 4 Vidéos (Grille 2x2 équilibrée sur desktop) */
     .video-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 2rem;
       align-items: stretch;
     }
@@ -548,7 +556,7 @@
     .video-wrapper {
       position: relative;
       width: 100%;
-      height: 215px;
+      aspect-ratio: 16 / 9;
       background: #050b11;
       overflow: hidden;
       flex-shrink: 0;
@@ -633,7 +641,7 @@
     }
 
     .training-info h2 {
-      font-size: 2rem;
+      font-size: clamp(1.55rem, 3vw, 2rem);
       margin-bottom: 1rem;
     }
 
@@ -758,19 +766,21 @@
       padding: 1.25rem 1.5rem;
       text-align: left;
       font-family: 'Montserrat', sans-serif;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--text-main);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
 
     .faq-question span {
       font-size: 1.4rem;
       color: var(--primary);
       transition: transform 0.25s ease;
+      flex-shrink: 0;
     }
 
     .faq-item.active .faq-question span {
@@ -787,7 +797,7 @@
     }
 
     .faq-item.active .faq-answer {
-      max-height: 240px;
+      max-height: 260px;
       padding-bottom: 1.25rem;
     }
 
@@ -861,7 +871,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.5rem;
     }
 
     .footer strong {
@@ -870,26 +880,41 @@
       margin-bottom: 0.25rem;
     }
 
-    /* Responsive */
-    @media (max-width: 980px) {
+    .footer-credits {
+      text-align: right;
+    }
+
+    .footer-credits a {
+      color: #34d399;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-credits a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive Tablette & Mobile */
+    @media (max-width: 1024px) {
       .hero-grid,
       .history-grid,
-      .training-wrapper,
+      .training-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+
       .specs-grid,
       .photos-grid,
-      .video-grid,
       .offers-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .steps-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, 1fr);
       }
+    }
 
-      .hero h1 {
-        font-size: 2.15rem;
-      }
-
+    @media (max-width: 820px) {
       .menu-toggle {
         display: block;
       }
@@ -902,22 +927,60 @@
         right: 0;
         background: var(--bg-alt);
         flex-direction: column;
+        align-items: stretch;
+        text-align: center;
         padding: 1.5rem;
+        gap: 1rem;
         border-bottom: 1px solid var(--border);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
       }
 
       .nav-links.active {
         display: flex;
       }
 
-      .form-row {
-        grid-template-columns: 1fr;
+      .nav-links a {
+        padding: 0.45rem 0;
+        font-size: 1rem;
       }
     }
 
-    @media (max-width: 560px) {
-      .steps-grid {
+    @media (max-width: 720px) {
+      .hero,
+      .section {
+        padding: 3.5rem 0;
+      }
+
+      .specs-grid,
+      .photos-grid,
+      .video-grid,
+      .offers-grid,
+      .steps-grid,
+      .form-row {
         grid-template-columns: 1fr;
+      }
+
+      .hero-img-wrapper {
+        height: 230px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .history-story,
+      .contact-form,
+      .offer-card {
+        padding: 1.5rem;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-credits {
+        text-align: center;
       }
     }
   </style>
@@ -936,7 +999,7 @@
         <a href="#historique">Historique</a>
         <a href="#produit">Heterobranchus</a>
         <a href="#photos">Photos</a>
-        <a href="#videos">6 Vidéos</a>
+        <a href="#videos">4 Vidéos</a>
         <a href="#formations">UNIKIN & UPN</a>
         <a href="#offres">Offres</a>
         <a href="#contact" class="btn-nav">Contact</a>
@@ -954,7 +1017,7 @@
           Spécialiste de l'élevage du poisson géant <strong>Clarias heterobranchus longifilis</strong> et pôle de formation pratique en insémination artificielle pour les étudiants de l'<strong>UNIKIN</strong> et de l'<strong>UPN</strong>.
         </p>
         <div class="hero-actions">
-          <a href="#videos" class="btn btn-primary">Voir nos vidéos scientifiques</a>
+          <a href="#videos" class="btn btn-primary">Voir nos 4 vidéos scientifiques</a>
           <a href="#historique" class="btn btn-outline">Découvrir notre historique</a>
         </div>
       </div>
@@ -972,7 +1035,7 @@
     </div>
   </section>
 
-  <!-- 2. NOUVELLE SECTION : Historique du Domaine -->
+  <!-- 2. Section Historique du Domaine -->
   <section id="historique" class="section bg-alt">
     <div class="container">
       <div class="section-header">
@@ -1074,7 +1137,7 @@
           </div>
           <div class="photo-caption">
             <h3>Entretien de l'étang</h3>
-            <p>Les étudiants préparent le terrain</p>
+            <p>Les étudiants préparent le terrain.</p>
           </div>
         </div>
 
@@ -1094,21 +1157,21 @@
     </div>
   </section>
 
-  <!-- 5. GALERIE 6 VIDÉOS : Formation, Stages & Recherches Scientifiques sur Heterobranchus -->
+  <!-- 5. GALERIE 4 VIDÉOS : Formation, Stages & Recherches Scientifiques sur Heterobranchus -->
   <section id="videos" class="section">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Médiathèque Scientifique</span>
         <h2>Formations, Stages & Recherches sur <em>Heterobranchus</em></h2>
-        <p>6 séquences vidéo illustrant nos travaux pratiques, l'insémination artificielle et le suivi scientifique avec les étudiants.</p>
+        <p>4 séquences vidéo illustrant nos travaux pratiques, l'insémination artificielle et le suivi scientifique avec les étudiants.</p>
       </div>
 
       <div class="video-grid">
         <!-- Vidéo 1 -->
         <div class="video-card">
           <div class="video-wrapper">
-            <video controls preload="metadata" poster="image-hero.jpeg">
-              <source src="video4.mp4" type="video/mp4">
+            <video controls preload="metadata" poster="image-hero.jpg">
+              <source src="video1.mp4" type="video/mp4">
               Votre navigateur ne supporte pas la lecture vidéo.
             </video>
           </div>
@@ -1122,7 +1185,7 @@
         <!-- Vidéo 2 -->
         <div class="video-card">
           <div class="video-wrapper">
-            <video controls preload="metadata" poster="photo1.jpeg">
+            <video controls preload="metadata" poster="photo1.jpg">
               <source src="video2.mp4" type="video/mp4">
               Votre navigateur ne supporte pas la lecture vidéo.
             </video>
@@ -1137,7 +1200,7 @@
         <!-- Vidéo 3 -->
         <div class="video-card">
           <div class="video-wrapper">
-            <video controls preload="metadata" poster="photo2.jpeg">
+            <video controls preload="metadata" poster="photo2.jpg">
               <source src="video3.mp4" type="video/mp4">
               Votre navigateur ne supporte pas la lecture vidéo.
             </video>
@@ -1152,7 +1215,7 @@
         <!-- Vidéo 4 -->
         <div class="video-card">
           <div class="video-wrapper">
-            <video controls preload="metadata" poster="photo3.jpeg">
+            <video controls preload="metadata" poster="photo3.jpg">
               <source src="video4.mp4" type="video/mp4">
               Votre navigateur ne supporte pas la lecture vidéo.
             </video>
@@ -1163,6 +1226,10 @@
             <p>Observation scientifique du développement embryonnaire et contrôle de l'oxygénation en bac d'incubation.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 6. Protocole d'Insémination Artificielle -->
   <section id="insemination" class="section bg-alt">
     <div class="container">
@@ -1402,13 +1469,9 @@
         <strong>D.A.P.M — Domaine Agro Pastorale Meleki</strong>
         <p>Élevage de <em>Clarias heterobranchus longifilis</em> & Formation Piscicole • Kinshasa, RDC</p>
       </div>
-      <div>
-        <div>
-  &copy; <span id="year"></span>Ferme DAPM.com — Tous droits réservés. |
-  Conçu &amp; développé par <a href="https://www.higherjess.com" target="_blank" rel="noopener" style="color: #34d399; text-decoration: none; font-weight: 600;">Jessy Kalanga (Higherjess Business)</a>
-</div>
-
-        &copy; <span id="year"></span>Ferme DAPM: www.fermedapm.com — Tous droits réservés.
+      <div class="footer-credits">
+        <p>&copy; <span class="current-year"></span> Ferme DAPM (www.fermedapm.com) — Tous droits réservés.</p>
+        <p>Conçu &amp; développé par <a href="https://www.higherjess.com" target="_blank" rel="noopener">Jessy Kalanga (Higherjess Business)</a></p>
       </div>
     </div>
   </footer>
@@ -1430,10 +1493,9 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const yearSpan = document.getElementById('year');
-      if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-      }
+      document.querySelectorAll('.current-year').forEach(el => {
+        el.textContent = new Date().getFullYear();
+      });
 
       const menuToggle = document.getElementById('menuToggle');
       const navLinks = document.getElementById('navLinks');
