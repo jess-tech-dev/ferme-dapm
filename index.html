@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Jessy Kalanga - Higherjess Business">
   <title>D.A.P.M | Domaine Agro Pastorale Meleki — Pisciculture Géante & Recherche</title>
   <link rel="icon" type="image/jpeg" href="logo.jpeg">
   <link rel="apple-touch-icon" href="logo.jpeg">
@@ -10,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <style>
     :root {
       --bg-main: #081018;
@@ -36,7 +37,6 @@
 
     html {
       scroll-behavior: smooth;
-      overflow-x: hidden;
     }
 
     body {
@@ -44,7 +44,6 @@
       color: var(--text-body);
       line-height: 1.65;
       background-color: var(--bg-main);
-      overflow-x: hidden;
     }
 
     h1, h2, h3, h4, .logo {
@@ -64,7 +63,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(8, 16, 24, 0.94);
+      background: rgba(8, 16, 24, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 0.85rem 0;
@@ -102,7 +101,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.15rem;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -132,10 +132,8 @@
     .menu-toggle {
       display: none;
       background: none;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.25rem 0.6rem;
-      font-size: 1.5rem;
+      border: none;
+      font-size: 1.7rem;
       cursor: pointer;
       color: var(--text-main);
     }
@@ -181,7 +179,7 @@
 
     /* Hero Section */
     .hero {
-      padding: 4.5rem 0;
+      padding: 5rem 0;
       background: radial-gradient(circle at top right, #112a3d 0%, var(--bg-main) 65%);
       border-bottom: 1px solid var(--border);
     }
@@ -206,13 +204,13 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-size: 2.75rem;
       font-weight: 800;
       margin-bottom: 1.25rem;
     }
 
     .subtitle {
-      font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+      font-size: 1.08rem;
       color: var(--text-body);
       margin-bottom: 2rem;
     }
@@ -270,7 +268,7 @@
 
     /* Sections générales */
     .section {
-      padding: 4.5rem 0;
+      padding: 5rem 0;
       background-color: var(--bg-main);
     }
 
@@ -283,7 +281,7 @@
     .section-header {
       text-align: center;
       max-width: 760px;
-      margin: 0 auto 3.25rem;
+      margin: 0 auto 3.5rem;
     }
 
     .section-tag {
@@ -297,7 +295,7 @@
     }
 
     .section-header h2 {
-      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-size: 2.1rem;
       margin-bottom: 1rem;
     }
 
@@ -309,19 +307,19 @@
     .history-grid {
       display: grid;
       grid-template-columns: 1fr 1.1fr;
-      gap: 2.5rem;
+      gap: 3rem;
       align-items: start;
     }
 
     .history-story {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 2rem;
+      padding: 2.25rem;
       border-radius: var(--radius);
     }
 
     .history-story h3 {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       margin-bottom: 1rem;
       color: #34d399;
     }
@@ -330,17 +328,13 @@
       margin-bottom: 1rem;
     }
 
-    .history-story p:last-child {
-      margin-bottom: 0;
-    }
-
     .timeline {
       position: relative;
-      padding-left: 1.75rem;
+      padding-left: 2rem;
       border-left: 2px solid var(--primary);
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.75rem;
     }
 
     .timeline-item {
@@ -354,13 +348,13 @@
     .timeline-item::before {
       content: "";
       position: absolute;
-      left: -2.22rem;
+      left: -2.45rem;
       top: 1.65rem;
       width: 14px;
       height: 14px;
       border-radius: 50%;
       background: var(--primary);
-      border: 3px solid var(--bg-main);
+      border: 3px solid var(--bg-alt);
     }
 
     .timeline-phase {
@@ -409,6 +403,40 @@
     .spec-card h3 {
       margin-bottom: 0.75rem;
       font-size: 1.25rem;
+    }
+
+    /* Vidéo intégrée par section (4 vidéos réparties dans 4 sections) */
+    .section-video-box {
+      margin-top: 2.25rem;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: #050b11;
+      box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .section-video-frame iframe,
+    .section-video-frame video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      object-fit: cover;
+    }
+
+    .section-video-caption {
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
     }
 
     /* Galerie 3 Photos */
@@ -529,71 +557,6 @@
       cursor: pointer;
     }
 
-    /* Galerie 4 Vidéos (Grille 2x2 équilibrée sur desktop) */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
-      align-items: stretch;
-    }
-
-    .video-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .video-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary);
-    }
-
-    .video-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #050b11;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .video-wrapper video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .video-info {
-      padding: 1.5rem;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .video-category {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #34d399;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
-    .video-info h3 {
-      font-size: 1.12rem;
-      margin: 0.4rem 0 0.55rem;
-    }
-
-    .video-info p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
     /* Processus Insémination Artificielle */
     .steps-grid {
       display: grid;
@@ -641,7 +604,7 @@
     }
 
     .training-info h2 {
-      font-size: clamp(1.55rem, 3vw, 2rem);
+      font-size: 2rem;
       margin-bottom: 1rem;
     }
 
@@ -766,21 +729,19 @@
       padding: 1.25rem 1.5rem;
       text-align: left;
       font-family: 'Montserrat', sans-serif;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--text-main);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
     }
 
     .faq-question span {
       font-size: 1.4rem;
       color: var(--primary);
       transition: transform 0.25s ease;
-      flex-shrink: 0;
     }
 
     .faq-item.active .faq-question span {
@@ -797,7 +758,7 @@
     }
 
     .faq-item.active .faq-answer {
-      max-height: 260px;
+      max-height: 240px;
       padding-bottom: 1.25rem;
     }
 
@@ -851,6 +812,12 @@
       border-color: var(--primary);
     }
 
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
     .form-feedback {
       margin-top: 1rem;
       font-weight: 600;
@@ -871,7 +838,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1.5rem;
+      gap: 1rem;
     }
 
     .footer strong {
@@ -880,41 +847,35 @@
       margin-bottom: 0.25rem;
     }
 
-    .footer-credits {
-      text-align: right;
-    }
-
-    .footer-credits a {
+    .footer a {
       color: #34d399;
       text-decoration: none;
       font-weight: 600;
     }
 
-    .footer-credits a:hover {
+    .footer a:hover {
       text-decoration: underline;
     }
 
-    /* Responsive Tablette & Mobile */
-    @media (max-width: 1024px) {
+    /* Responsive */
+    @media (max-width: 980px) {
       .hero-grid,
       .history-grid,
-      .training-wrapper {
-        grid-template-columns: 1fr;
-        gap: 2.25rem;
-      }
-
+      .training-wrapper,
       .specs-grid,
       .photos-grid,
       .offers-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
       }
 
       .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr 1fr;
       }
-    }
 
-    @media (max-width: 820px) {
+      .hero h1 {
+        font-size: 2.15rem;
+      }
+
       .menu-toggle {
         display: block;
       }
@@ -927,60 +888,22 @@
         right: 0;
         background: var(--bg-alt);
         flex-direction: column;
-        align-items: stretch;
-        text-align: center;
         padding: 1.5rem;
-        gap: 1rem;
         border-bottom: 1px solid var(--border);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
       }
 
       .nav-links.active {
         display: flex;
       }
 
-      .nav-links a {
-        padding: 0.45rem 0;
-        font-size: 1rem;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .hero,
-      .section {
-        padding: 3.5rem 0;
-      }
-
-      .specs-grid,
-      .photos-grid,
-      .video-grid,
-      .offers-grid,
-      .steps-grid,
       .form-row {
         grid-template-columns: 1fr;
       }
+    }
 
-      .hero-img-wrapper {
-        height: 230px;
-      }
-
-      .hero-actions .btn {
-        width: 100%;
-      }
-
-      .history-story,
-      .contact-form,
-      .offer-card {
-        padding: 1.5rem;
-      }
-
-      .footer-content {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .footer-credits {
-        text-align: center;
+    @media (max-width: 560px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -991,7 +914,7 @@
   <header class="navbar">
     <div class="container nav-container">
       <a href="#" class="logo">
-        <img src="logo.jpg" alt="Logo D.A.P.M" class="logo-img" onerror="this.style.display='none'">
+        <img src="logo.jpeg" alt="Logo D.A.P.M" class="logo-img" onerror="this.style.display='none'">
         <span>D.A.P.M</span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
@@ -999,15 +922,16 @@
         <a href="#historique">Historique</a>
         <a href="#produit">Heterobranchus</a>
         <a href="#photos">Photos</a>
-        <a href="#videos">4 Vidéos</a>
+        <a href="#insemination">Insémination</a>
         <a href="#formations">UNIKIN & UPN</a>
+        <a href="#recherche">Recherche</a>
         <a href="#offres">Offres</a>
         <a href="#contact" class="btn-nav">Contact</a>
       </nav>
     </div>
   </header>
 
-  <!-- 1. Hero Section avec image-hero.jpg -->
+  <!-- 1. Hero Section avec image-hero.jpeg -->
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-content">
@@ -1017,25 +941,25 @@
           Spécialiste de l'élevage du poisson géant <strong>Clarias heterobranchus longifilis</strong> et pôle de formation pratique en insémination artificielle pour les étudiants de l'<strong>UNIKIN</strong> et de l'<strong>UPN</strong>.
         </p>
         <div class="hero-actions">
-          <a href="#videos" class="btn btn-primary">Voir nos 4 vidéos scientifiques</a>
+          <a href="#produit" class="btn btn-primary">Découvrir Clarias heterobranchus</a>
           <a href="#historique" class="btn btn-outline">Découvrir notre historique</a>
         </div>
       </div>
       <div class="hero-visual">
         <div class="fish-card">
           <div class="hero-img-wrapper">
-            <img src="image-hero.jpg" alt="Poisson géant Clarias heterobranchus - D.A.P.M" class="hero-img">
+            <img src="image-hero.jpeg" alt="Poisson géant Clarias heterobranchus longifilis - D.A.P.M" class="hero-img">
           </div>
           <div class="fish-tag">
             <strong>Clarias heterobranchus longifilis</strong>
-            <span>Génétique d'élite • Gabarit géant • Insémination</span>
+            <span>Génétique d'élite • Gabarit géant • Insémination artificielle</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Section Historique du Domaine -->
+  <!-- 2. Historique du Domaine -->
   <section id="historique" class="section bg-alt">
     <div class="container">
       <div class="section-header">
@@ -1076,7 +1000,7 @@
     </div>
   </section>
 
-  <!-- 3. Section Espèce Géante -->
+  <!-- 3. Section Espèce Géante + VIDÉO 1 -->
   <section id="produit" class="section">
     <div class="container">
       <div class="section-header">
@@ -1102,6 +1026,20 @@
           <p>Production continue d'alevins vigoureux par insémination artificielle au sein de notre écloserie expérimentale.</p>
         </div>
       </div>
+
+      <!-- Vidéo 1 : Espèce Géante -->
+      <div class="section-video-box">
+        <div class="section-video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/ID_VIDEO_1"
+            title="Croissance et spécimens Clarias heterobranchus longifilis - D.A.P.M"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <p class="section-video-caption">Vidéo 1 — Observation des spécimens géants <em>Clarias heterobranchus longifilis</em> au domaine.</p>
+      </div>
     </div>
   </section>
 
@@ -1115,11 +1053,11 @@
       </div>
 
       <div class="photos-grid">
-        <div class="photo-card" onclick="openLightbox('photo3.jpg', 'Spécimen géant de Clarias heterobranchus longifilis au D.A.P.M')">
+        <div class="photo-card" onclick="openLightbox('photo1.jpg', 'Spécimen géant de Clarias heterobranchus longifilis au D.A.P.M')">
           <div class="photo-frame">
-            <img src="photo3.jpg" alt="Spécimen géant Clarias heterobranchus longifilis" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <img src="photo1.jpg" alt="Spécimen géant Clarias heterobranchus longifilis" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
             <div class="photo-fallback" style="display:none;">
-              <strong>📷 Photo 3</strong><br>Ajoutez <code>photo3.jpg</code>
+              <strong>📷 Photo 1</strong><br>Ajoutez <code>photo1.jpg</code>
             </div>
           </div>
           <div class="photo-caption">
@@ -1136,20 +1074,20 @@
             </div>
           </div>
           <div class="photo-caption">
-            <h3>Entretien de l'étang</h3>
-            <p>Les étudiants préparent le terrain.</p>
+            <h3>Nos Bassins d'Élevage</h3>
+            <p>Infrastructures de grossissement et de suivi zootechnique au domaine.</p>
           </div>
         </div>
 
-        <div class="photo-card" onclick="openLightbox('photo1.jpg', 'Séance pratique avec les étudiants de l\'UNIKIN et de l\'UPN')">
+        <div class="photo-card" onclick="openLightbox('photo3.jpg', 'Séance pratique avec les étudiants de l\'UNIKIN et de l\'UPN')">
           <div class="photo-frame">
-            <img src="photo1.jpg" alt="Formation pratique étudiants UNIKIN et UPN" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <img src="photo3.jpg" alt="Formation pratique étudiants UNIKIN et UPN" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
             <div class="photo-fallback" style="display:none;">
-              <strong>📷 Photo 1</strong><br>Ajoutez <code>photo1.jpg</code>
+              <strong>📷 Photo 3</strong><br>Ajoutez <code>photo3.jpg</code>
             </div>
           </div>
           <div class="photo-caption">
-            <h3>Entretien des étudiants</h3>
+            <h3>Terrain Académique</h3>
             <p>Encadrement des étudiants de l'UNIKIN et de l'UPN sur le terrain.</p>
           </div>
         </div>
@@ -1157,81 +1095,8 @@
     </div>
   </section>
 
-  <!-- 5. GALERIE 4 VIDÉOS : Formation, Stages & Recherches Scientifiques sur Heterobranchus -->
-  <section id="videos" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Médiathèque Scientifique</span>
-        <h2>Formations, Stages & Recherches sur <em>Heterobranchus</em></h2>
-        <p>4 séquences vidéo illustrant nos travaux pratiques, l'insémination artificielle et le suivi scientifique avec les étudiants.</p>
-      </div>
-
-      <div class="video-grid">
-        <!-- Vidéo 1 -->
-        <div class="video-card">
-          <div class="video-wrapper">
-            <video controls preload="metadata" poster="image-hero.jpg">
-              <source src="video1.mp4" type="video/mp4">
-              Votre navigateur ne supporte pas la lecture vidéo.
-            </video>
-          </div>
-          <div class="video-info">
-            <span class="video-category">Formation Pratique • 01</span>
-            <h3>Manipulation des géniteurs <em>Heterobranchus</em></h3>
-            <p>Séance d'identification morphologique et sélection des reproducteurs géants avec les étudiants.</p>
-          </div>
-        </div>
-
-        <!-- Vidéo 2 -->
-        <div class="video-card">
-          <div class="video-wrapper">
-            <video controls preload="metadata" poster="photo1.jpg">
-              <source src="video2.mp4" type="video/mp4">
-              Votre navigateur ne supporte pas la lecture vidéo.
-            </video>
-          </div>
-          <div class="video-info">
-            <span class="video-category">Recherche Scientifique • 02</span>
-            <h3>Protocole d'induction hormonale</h3>
-            <p>Calcul des doses et administration hormonale en laboratoire pour déclencher la maturation ovocytaire.</p>
-          </div>
-        </div>
-
-        <!-- Vidéo 3 -->
-        <div class="video-card">
-          <div class="video-wrapper">
-            <video controls preload="metadata" poster="photo2.jpg">
-              <source src="video3.mp4" type="video/mp4">
-              Votre navigateur ne supporte pas la lecture vidéo.
-            </video>
-          </div>
-          <div class="video-info">
-            <span class="video-category">Insémination Artificielle • 03</span>
-            <h3>Stripping & fécondation in vitro</h3>
-            <p>Récolte des ovules, prélèvement de la laitance et mélange contrôlé par les stagiaires de Master II.</p>
-          </div>
-        </div>
-
-        <!-- Vidéo 4 -->
-        <div class="video-card">
-          <div class="video-wrapper">
-            <video controls preload="metadata" poster="photo3.jpg">
-              <source src="video4.mp4" type="video/mp4">
-              Votre navigateur ne supporte pas la lecture vidéo.
-            </video>
-          </div>
-          <div class="video-info">
-            <span class="video-category">Écloserie & Larviculture • 04</span>
-            <h3>Incubation des œufs et suivi d'éclosion</h3>
-            <p>Observation scientifique du développement embryonnaire et contrôle de l'oxygénation en bac d'incubation.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Protocole d'Insémination Artificielle -->
-  <section id="insemination" class="section bg-alt">
+  <!-- 5. Protocole d'Insémination Artificielle + VIDÉO 2 -->
+  <section id="insemination" class="section">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Savoir-Faire Scientifique</span>
@@ -1261,11 +1126,25 @@
           <p>Suivi de l'oxygénation, de la température et élevage larvaire jusqu'à l'obtention d'alevins vigoureux.</p>
         </div>
       </div>
+
+      <!-- Vidéo 2 : Insémination Artificielle -->
+      <div class="section-video-box">
+        <div class="section-video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/ID_VIDEO_2"
+            title="Protocole d'insémination artificielle - D.A.P.M"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <p class="section-video-caption">Vidéo 2 — Étapes pratiques de l'insémination artificielle en écloserie.</p>
+      </div>
     </div>
   </section>
 
-  <!-- 7. Section Formations Académiques -->
-  <section id="formations" class="section">
+  <!-- 6. Section Formations Académiques + VIDÉO 3 -->
+  <section id="formations" class="section bg-alt">
     <div class="container">
       <div class="training-wrapper">
         <div class="training-info">
@@ -1300,6 +1179,50 @@
             <p>Initiation pratique à l'élevage du silure géant, nourrissage, calibrage et entretien des bassins.</p>
           </div>
         </div>
+      </div>
+
+      <!-- Vidéo 3 : Formations UNIKIN & UPN -->
+      <div class="section-video-box">
+        <div class="section-video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/ID_VIDEO_3"
+            title="Travaux pratiques étudiants UNIKIN et UPN - D.A.P.M"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <p class="section-video-caption">Vidéo 3 — Encadrement pratique des étudiants de l'UNIKIN et de l'UPN sur le terrain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Section Recherche Scientifique + VIDÉO 4 -->
+  <section id="recherche" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Recherche Appliquée</span>
+        <h2>Suivi Scientifique &amp; Expérimentation sur <em>Heterobranchus</em></h2>
+        <p>Collecte de données zootechniques, suivi de la croissance et appui aux mémoires académiques sur la chaîne officielle @DapmMeleki.</p>
+      </div>
+
+      <div class="section-video-box">
+        <div class="section-video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/ID_VIDEO_4"
+            title="Recherche scientifique sur Heterobranchus - D.A.P.M"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <p class="section-video-caption">Vidéo 4 — Suivi scientifique et expérimentation en bassin au D.A.P.M.</p>
+      </div>
+
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="https://youtube.com/@dapmmeleki?si=CJG1DMl27Dlt7YXA" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          ▶ Voir la chaîne YouTube @DapmMeleki
+        </a>
       </div>
     </div>
   </section>
@@ -1399,7 +1322,7 @@
     </div>
   </section>
 
-  <!-- 10. Section Contact -->
+  <!-- 10. Section Contact avec Document & WhatsApp -->
   <section id="contact" class="section bg-alt">
     <div class="container contact-container">
       <div class="section-header">
@@ -1408,52 +1331,65 @@
         <p>Remplissez ce formulaire pour vos commandes de poissons géants ou vos inscriptions aux formations et stages.</p>
       </div>
 
-      <form id="contactForm" class="contact-form">
+      <form
+        id="contactForm"
+        class="contact-form"
+        action="https://formsubmit.co/CONTACT_CLIENT@DAPM.com"
+        method="POST"
+        enctype="multipart/form-data">
+
+        <input type="hidden" name="_subject" value="Nouvelle inscription / demande - D.A.P.M">
+        <input type="hidden" name="_captcha" value="false">
+
         <div class="form-row">
           <div class="form-group">
-            <label for="name">Nom complet *</label>
-            <input type="text" id="name" required placeholder="Ex: Patrick Mukendi">
+            <label for="name">Nom complet de l'étudiant / client *</label>
+            <input type="text" id="name" name="nom_complet" required placeholder="Ex: Patrick Mukendi">
           </div>
           <div class="form-group">
             <label for="phone">Téléphone / WhatsApp *</label>
-            <input type="tel" id="phone" required placeholder="Ex: +243 81 000 0000">
+            <input type="tel" id="phone" name="telephone" required placeholder="Ex: +243 81 000 0000">
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="profile">Votre profil *</label>
-            <select id="profile" required>
-              <option value="">-- Sélectionnez votre statut --</option>
-              <option value="etudiant_unikin">Étudiant UNIKIN (Master II / Cycle inférieur)</option>
-              <option value="etudiant_upn">Étudiant UPN (Master II / Cycle inférieur)</option>
-              <option value="acheteur">Acheteur / Grossiste / Restaurant</option>
-              <option value="eleveur">Pisciculteur / Porteur de projet</option>
+            <label for="profile">Université / Profil *</label>
+            <select id="profile" name="profil" required>
+              <option value="">-- Sélectionnez --</option>
+              <option value="UNIKIN - Master II">Étudiant UNIKIN (Master II)</option>
+              <option value="UNIKIN - Cycle inférieur">Étudiant UNIKIN (Graduat / Licence)</option>
+              <option value="UPN - Master II">Étudiant UPN (Master II)</option>
+              <option value="UPN - Cycle inférieur">Étudiant UPN (Graduat / Licence)</option>
+              <option value="Acheteur / Pisciculteur">Acheteur / Pisciculteur</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="subject">Objet de la demande *</label>
-            <select id="subject" required>
-              <option value="Formation Insémination Artificielle">Formation & Insémination artificielle</option>
-              <option value="Stage Recherche Heterobranchus">Stage & Recherche Scientifique (Heterobranchus)</option>
-              <option value="Achat Poissons Géants">Commande de poissons géants</option>
-              <option value="Achat Alevins">Commande d'alevins</option>
-            </select>
+            <label for="document">Document étudiant (PDF, JPG, PNG, DOC)</label>
+            <input type="file" id="document" name="document_etudiant" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
           </div>
         </div>
 
         <div class="form-group">
-          <label for="message">Détails de votre demande</label>
-          <textarea id="message" rows="4" placeholder="Précisez votre faculté, votre promotion, thème de recherche ou quantité souhaitée..."></textarea>
+          <label for="message">Message / Thème de stage ou commande</label>
+          <textarea id="message" name="message" rows="4" placeholder="Précisez votre promotion, votre thème sur Heterobranchus ou votre commande..."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block">Envoyer la demande</button>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">
+            Envoyer par Email (avec document)
+          </button>
+          <button type="button" id="whatsappRegisterBtn" class="btn btn-outline" style="flex: 1;">
+            S'enregistrer sur WhatsApp
+          </button>
+        </div>
+
         <div id="formFeedback" class="form-feedback" aria-live="polite"></div>
       </form>
     </div>
   </section>
 
-  <!-- Lightbox Modal pour les photos -->
+  <!-- Lightbox Modal pour les 3 photos -->
   <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
     <div class="lightbox-content">
       <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Fermer">&times;</button>
@@ -1467,11 +1403,14 @@
     <div class="container footer-content">
       <div>
         <strong>D.A.P.M — Domaine Agro Pastorale Meleki</strong>
-        <p>Élevage de <em>Clarias heterobranchus longifilis</em> & Formation Piscicole • Kinshasa, RDC</p>
+        <p>Élevage de <em>Clarias heterobranchus longifilis</em> &amp; Formation Piscicole • Kinshasa, RDC</p>
+        <a href="https://youtube.com/@dapmmeleki?si=CJG1DMl27Dlt7YXA" target="_blank" rel="noopener noreferrer">
+          Chaîne YouTube : @DapmMeleki →
+        </a>
       </div>
-      <div class="footer-credits">
-        <p>&copy; <span class="current-year"></span> Ferme DAPM (www.fermedapm.com) — Tous droits réservés.</p>
-        <p>Conçu &amp; développé par <a href="https://www.higherjess.com" target="_blank" rel="noopener">Jessy Kalanga (Higherjess Business)</a></p>
+      <div>
+        &copy; <span id="year"></span> DAPM.com — Tous droits réservés. |
+        Conçu &amp; développé par <a href="https://www.higherjess.com" target="_blank" rel="noopener noreferrer">Jessy Kalanga (Higherjess Business)</a>
       </div>
     </div>
   </footer>
@@ -1493,9 +1432,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.current-year').forEach(el => {
-        el.textContent = new Date().getFullYear();
-      });
+      const yearSpan = document.getElementById('year');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
 
       const menuToggle = document.getElementById('menuToggle');
       const navLinks = document.getElementById('navLinks');
@@ -1524,22 +1464,45 @@
         });
       });
 
-      const contactForm = document.getElementById('contactForm');
+      const whatsappBtn = document.getElementById('whatsappRegisterBtn');
       const formFeedback = document.getElementById('formFeedback');
+      const clientWhatsappNumber = '243810000000';
 
-      if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-          e.preventDefault();
+      if (whatsappBtn) {
+        whatsappBtn.addEventListener('click', () => {
           const name = document.getElementById('name').value.trim();
           const phone = document.getElementById('phone').value.trim();
-          const subject = document.getElementById('subject').value;
+          const profile = document.getElementById('profile').value;
+          const message = document.getElementById('message').value.trim();
+          const fileInput = document.getElementById('document');
+          const fileName = fileInput && fileInput.files.length > 0 ? fileInput.files[0].name : null;
 
-          formFeedback.style.color = '#34d399';
-          formFeedback.textContent = `Merci ${name} ! Votre demande (${subject}) a bien été enregistrée. L'équipe D.A.P.M vous recontactera au ${phone}.`;
-          contactForm.reset();
+          if (!name || !phone || !profile) {
+            formFeedback.style.color = '#f59e0b';
+            formFeedback.textContent = 'Veuillez renseigner votre nom, votre téléphone et votre profil avant de cliquer sur WhatsApp.';
+            return;
+          }
+
+          let text = `Bonjour D.A.P.M (Domaine Agro Pastorale Meleki), je souhaite m'enregistrer.\n` +
+                     `• Nom : ${name}\n` +
+                     `• Téléphone : ${phone}\n` +
+                     `• Profil : ${profile}`;
+
+          if (message) {
+            text += `\n• Détails : ${message}`;
+          }
+          if (fileName) {
+            text += `\n• Document préparé : ${fileName} (je vous le joins dans cette discussion)`;
+          } else {
+            text += `\n• Document : je vous joins mon document d'inscription/étudiant dans cette discussion.`;
+          }
+
+          const url = `https://wa.me/${clientWhatsappNumber}?text=${encodeURIComponent(text)}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
         });
       }
     });
   </script>
 </body>
 </html>
+
