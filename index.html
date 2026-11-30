@@ -824,6 +824,21 @@
       text-align: center;
     }
 
+    .form-help {
+      display: block;
+      margin-top: 0.45rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .contact-form button:focus-visible,
+    .faq-question:focus-visible,
+    .menu-toggle:focus-visible,
+    .photo-card:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+
     /* Footer */
     .footer {
       background: #04090f;
@@ -905,6 +920,18 @@
       .steps-grid {
         grid-template-columns: 1fr;
       }
+
+      .contact-form {
+        padding: 1.25rem;
+      }
+
+      .form-actions {
+        flex-direction: column;
+      }
+
+      .form-actions .btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -914,7 +941,7 @@
   <header class="navbar">
     <div class="container nav-container">
       <a href="#" class="logo">
-        <img src="logo.jpg" alt="Logo D.A.P.M" class="logo-img" onerror="this.style.display='none'">
+        <img src="logo.jpeg" alt="Logo D.A.P.M" class="logo-img" onerror="this.style.display='none'">
         <span>D.A.P.M</span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
@@ -1185,7 +1212,7 @@
       <div class="section-video-box">
         <div class="section-video-frame">
           <iframe
-            src="https://www.youtube.com/embed/ID_VIDEO_3"
+            src="https://www.youtube.com/embed/videoseries?list=UU8TV4YyQ36-4qdIwVz-vJ0w"
             title="Travaux pratiques étudiants UNIKIN et UPN - D.A.P.M"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen
@@ -1209,7 +1236,7 @@
       <div class="section-video-box">
         <div class="section-video-frame">
           <iframe
-            src="https://www.youtube.com/embed/ID_VIDEO_4"
+            src="https://www.youtube.com/embed/videoseries?list=UU8TV4YyQ36-4qdIwVz-vJ0w"
             title="Recherche scientifique sur Heterobranchus - D.A.P.M"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen
@@ -1291,7 +1318,7 @@
       </div>
 
       <div class="faq-item">
-        <button class="faq-question">
+        <button type="button" class="faq-question" aria-expanded="false">
           Qu'est-ce qui rend le Clarias heterobranchus longifilis unique ?
           <span>+</span>
         </button>
@@ -1301,7 +1328,7 @@
       </div>
 
       <div class="faq-item">
-        <button class="faq-question">
+        <button type="button" class="faq-question" aria-expanded="false">
           Comment les étudiants de l'UNIKIN et de l'UPN peuvent-ils participer aux formations ?
           <span>+</span>
         </button>
@@ -1311,7 +1338,7 @@
       </div>
 
       <div class="faq-item">
-        <button class="faq-question">
+        <button type="button" class="faq-question" aria-expanded="false">
           Vendez-vous également des géniteurs pour l'insémination artificielle ?
           <span>+</span>
         </button>
@@ -1331,15 +1358,17 @@
         <p>Remplissez ce formulaire pour vos commandes de poissons géants ou vos inscriptions aux formations et stages.</p>
       </div>
 
-EXAMPLE FORM / CONTACT FORM
-<form action="https://formsubmit.co/dapm.meleki@email.com" method="POST">
-     <input type="text" name="name" required>
-     <input type="email" name="email" required>
-     <button type="submit">Send</button>
-</form>
-
+      <form
+        id="contactForm"
+        class="contact-form"
+        action="https://formsubmit.co/dapm.meleki@gmail.com"
+        method="POST"
+        enctype="multipart/form-data"
+      >
         <input type="hidden" name="_subject" value="Nouvelle inscription / demande - D.A.P.M">
         <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_replyto" id="replyToField" value="">
 
         <div class="form-row">
           <div class="form-group">
@@ -1348,11 +1377,15 @@ EXAMPLE FORM / CONTACT FORM
           </div>
           <div class="form-group">
             <label for="phone">Téléphone / WhatsApp *</label>
-            <input type="tel" id="phone" name="telephone" required placeholder="Ex: +243 81 000 0000">
+            <input type="tel" id="phone" name="telephone" autocomplete="tel" required placeholder="Ex: +243 81 000 0000">
           </div>
         </div>
 
         <div class="form-row">
+          <div class="form-group">
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="Ex: nom@exemple.com">
+          </div>
           <div class="form-group">
             <label for="profile">Université / Profil *</label>
             <select id="profile" name="profil" required>
@@ -1364,10 +1397,12 @@ EXAMPLE FORM / CONTACT FORM
               <option value="Acheteur / Pisciculteur">Acheteur / Pisciculteur</option>
             </select>
           </div>
-          <div class="form-group">
-            <label for="document">Document étudiant (PDF, JPG, PNG, DOC)</label>
-            <input type="file" id="document" name="document_etudiant" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
-          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="document">Document étudiant (PDF, JPG, PNG, DOC)</label>
+          <input type="file" id="document" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+          <small class="form-help">Un seul fichier. Formats acceptés : PDF, JPG, PNG, DOC ou DOCX.</small>
         </div>
 
         <div class="form-group">
@@ -1385,13 +1420,14 @@ EXAMPLE FORM / CONTACT FORM
         </div>
 
         <div id="formFeedback" class="form-feedback" aria-live="polite"></div>
+        <p class="form-help">En envoyant ce formulaire, votre demande sera transmise à l'adresse e-mail du D.A.P.M.</p>
       </form>
      
     </div>
   </section>
 
   <!-- Lightbox Modal pour les 3 photos -->
-  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+  <div id="lightbox" class="lightbox" aria-hidden="true" onclick="closeLightbox(event)">
     <div class="lightbox-content">
       <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Fermer">&times;</button>
       <img id="lightboxImg" src="" alt="">
@@ -1425,55 +1461,132 @@ EXAMPLE FORM / CONTACT FORM
   </footer>
 
  <script>
-const whatsappBtn = document.getElementById('whatsappRegisterBtn');
-const formFeedback = document.getElementById('formFeedback');
+(() => {
+  'use strict';
 
-const clientWhatsappNumber = '243897223537';
+  const whatsappNumber = '243897223537';
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  const contactForm = document.getElementById('contactForm');
+  const whatsappBtn = document.getElementById('whatsappRegisterBtn');
+  const formFeedback = document.getElementById('formFeedback');
+  const emailField = document.getElementById('email');
+  const replyToField = document.getElementById('replyToField');
 
-if (whatsappBtn) {
-  whatsappBtn.addEventListener('click', () => {
+  // Année automatique dans le pied de page.
+  const yearElement = document.getElementById('year');
+  if (yearElement) yearElement.textContent = new Date().getFullYear();
 
-    const name = document.getElementById('name').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const profile = document.getElementById('profile').value;
-    const message = document.getElementById('message').value.trim();
+  // Menu mobile.
+  if (menuToggle && navLinks) {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
 
-    const fileInput = document.getElementById('document');
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
+      });
+    });
+  }
 
-    const fileName = fileInput && fileInput.files.length > 0
-      ? fileInput.files[0].name
-      : null;
-
-    if (!name || !phone || !profile) {
-      formFeedback.style.color = '#f59e0b';
-      formFeedback.textContent =
-        'Veuillez renseigner votre nom, votre téléphone et votre profil avant de cliquer sur WhatsApp.';
-      return;
-    }
-
-    let text =
-      `Bonjour D.A.P.M (Domaine Agro Pastorale Meleki), je souhaite m'enregistrer.\n` +
-      `• Nom : ${name}\n` +
-      `• Téléphone : ${phone}\n` +
-      `• Profil : ${profile}`;
-
-    if (message) {
-      text += `\n• Détails : ${message}`;
-    }
-
-    if (fileName) {
-      text += `\n• Document préparé : ${fileName} (je vous le joins dans cette discussion)`;
-    } else {
-      text += `\n• Document : je vous joins mon document d'inscription dans cette discussion.`;
-    }
-
-    const url = `https://wa.me/${clientWhatsappNumber}?text=${encodeURIComponent(text)}`;
-
-    window.open(url, '_blank', 'noopener,noreferrer');
-
+  // Accordéon FAQ : une réponse ouverte à la fois.
+  document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+      const item = button.closest('.faq-item');
+      if (!item) return;
+      const shouldOpen = !item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(otherItem => {
+        otherItem.classList.remove('active');
+        const otherButton = otherItem.querySelector('.faq-question');
+        if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
+      });
+      if (shouldOpen) {
+        item.classList.add('active');
+        button.setAttribute('aria-expanded', 'true');
+      }
+    });
   });
-}
+
+  // Galerie et fenêtre d'agrandissement.
+  window.openLightbox = (imageSrc, caption) => {
+    const lightbox = document.getElementById('lightbox');
+    const image = document.getElementById('lightboxImg');
+    const captionElement = document.getElementById('lightboxCaption');
+    if (!lightbox || !image || !captionElement) return;
+    image.src = imageSrc;
+    image.alt = caption || 'Photo du D.A.P.M';
+    captionElement.textContent = caption || '';
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.closeLightbox = (event) => {
+    const lightbox = document.getElementById('lightbox');
+    if (!lightbox) return;
+    if (event && event.target !== lightbox && !event.target.closest('.lightbox-close')) return;
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') window.closeLightbox();
+  });
+
+  // Transmet l'adresse du visiteur comme adresse de réponse, si elle est renseignée.
+  if (contactForm && emailField && replyToField) {
+    contactForm.addEventListener('submit', () => {
+      replyToField.value = emailField.value.trim();
+    });
+  }
+
+  // WhatsApp : le fichier doit être joint manuellement dans la conversation.
+  if (whatsappBtn) {
+    whatsappBtn.addEventListener('click', () => {
+      const name = document.getElementById('name')?.value.trim() || '';
+      const phone = document.getElementById('phone')?.value.trim() || '';
+      const profile = document.getElementById('profile')?.value || '';
+      const email = emailField?.value.trim() || '';
+      const message = document.getElementById('message')?.value.trim() || '';
+      const fileInput = document.getElementById('document');
+      const fileName = fileInput?.files?.length ? fileInput.files[0].name : '';
+
+      if (!name || !phone || !profile) {
+        if (formFeedback) {
+          formFeedback.style.color = '#f59e0b';
+          formFeedback.textContent = 'Veuillez renseigner votre nom, votre téléphone et votre profil avant de continuer sur WhatsApp.';
+        }
+        return;
+      }
+
+      const lines = [
+        "Bonjour D.A.P.M (Domaine Agro Pastorale Meleki), je souhaite m’enregistrer.",
+        `Nom : ${name}`,
+        `Téléphone : ${phone}`,
+        `Profil : ${profile}`
+      ];
+      if (email) lines.push(`E-mail : ${email}`);
+      if (message) lines.push(`Détails : ${message}`);
+      lines.push(fileName
+        ? `Document sélectionné : ${fileName}. Je vais le joindre directement dans cette conversation.`
+        : 'Document : je transmettrai mon document dans cette conversation si nécessaire.');
+
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      if (formFeedback) {
+        formFeedback.style.color = '#34d399';
+        formFeedback.textContent = 'WhatsApp va s’ouvrir. Pensez à joindre votre document dans la conversation.';
+      }
+    });
+  }
+})();
 </script>
 </body>
 </html>
-
