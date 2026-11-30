@@ -1424,94 +1424,56 @@
     </div>
   </footer>
 
-  <script>
-    function openLightbox(src, caption) {
-      const lightbox = document.getElementById('lightbox');
-      const img = document.getElementById('lightboxImg');
-      const cap = document.getElementById('lightboxCaption');
-      img.src = src;
-      cap.textContent = caption;
-      lightbox.classList.add('active');
+ <script>
+const whatsappBtn = document.getElementById('whatsappRegisterBtn');
+const formFeedback = document.getElementById('formFeedback');
+
+const clientWhatsappNumber = '24381897223537';
+
+if (whatsappBtn) {
+  whatsappBtn.addEventListener('click', () => {
+
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const profile = document.getElementById('profile').value;
+    const message = document.getElementById('message').value.trim();
+
+    const fileInput = document.getElementById('document');
+
+    const fileName = fileInput && fileInput.files.length > 0
+      ? fileInput.files[0].name
+      : null;
+
+    if (!name || !phone || !profile) {
+      formFeedback.style.color = '#f59e0b';
+      formFeedback.textContent =
+        'Veuillez renseigner votre nom, votre téléphone et votre profil avant de cliquer sur WhatsApp.';
+      return;
     }
 
-    function closeLightbox(event) {
-      if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
-        document.getElementById('lightbox').classList.remove('active');
-      }
+    let text =
+      `Bonjour D.A.P.M (Domaine Agro Pastorale Meleki), je souhaite m'enregistrer.\n` +
+      `• Nom : ${name}\n` +
+      `• Téléphone : ${phone}\n` +
+      `• Profil : ${profile}`;
+
+    if (message) {
+      text += `\n• Détails : ${message}`;
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const yearSpan = document.getElementById('year');
-      if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-      }
+    if (fileName) {
+      text += `\n• Document préparé : ${fileName} (je vous le joins dans cette discussion)`;
+    } else {
+      text += `\n• Document : je vous joins mon document d'inscription dans cette discussion.`;
+    }
 
-      const menuToggle = document.getElementById('menuToggle');
-      const navLinks = document.getElementById('navLinks');
+    const url = `https://wa.me/${clientWhatsappNumber}?text=${encodeURIComponent(text)}`;
 
-      if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', () => {
-          navLinks.classList.toggle('active');
-        });
+    window.open(url, '_blank', 'noopener,noreferrer');
 
-        navLinks.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-          });
-        });
-      }
-
-      const faqItems = document.querySelectorAll('.faq-item');
-      faqItems.forEach(item => {
-        const question = item.querySelector('.faq-question');
-        question.addEventListener('click', () => {
-          const isActive = item.classList.contains('active');
-          faqItems.forEach(i => i.classList.remove('active'));
-          if (!isActive) {
-            item.classList.add('active');
-          }
-        });
-      });
-
-      const whatsappBtn = document.getElementById('whatsappRegisterBtn');
-      const formFeedback = document.getElementById('formFeedback');
-      const clientWhatsappNumber = '24381897223537';
-
-      if (whatsappBtn) {
-        whatsappBtn.addEventListener('click', () => {
-          const name = document.getElementById('name').value.trim();
-          const phone = document.getElementById('phone').value.trim();
-          const profile = document.getElementById('profile').value;
-          const message = document.getElementById('message').value.trim();
-          const fileInput = document.getElementById('document');
-          const fileName = fileInput && fileInput.files.length > 0 ? fileInput.files[0].name : null;
-
-          if (!name || !phone || !profile) {
-            formFeedback.style.color = '#f59e0b';
-            formFeedback.textContent = 'Veuillez renseigner votre nom, votre téléphone et votre profil avant de cliquer sur WhatsApp.';
-            return;
-          }
-
-          let text = `Bonjour D.A.P.M (Domaine Agro Pastorale Meleki), je souhaite m'enregistrer.\n` +
-                     `• Nom : ${name}\n` +
-                     `• Téléphone : ${phone}\n` +
-                     `• Profil : ${profile}`;
-
-          if (message) {
-            text += `\n• Détails : ${message}`;
-          }
-          if (fileName) {
-            text += `\n• Document préparé : ${fileName} (je vous le joins dans cette discussion)`;
-          } else {
-            text += `\n• Document : je vous joins mon document d'inscription/étudiant dans cette discussion.`;
-          }
-
-          const url = `https://wa.me/${clientWhatsappNumber}?text=${encodeURIComponent(text)}`;
-          window.open(url, '_blank', 'noopener,noreferrer');
-        });
-      }
-    });
-  </script>
+  });
+}
+</script>
 </body>
 </html>
 
